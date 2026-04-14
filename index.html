@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Venkatesh Agarwal — Responsibilities & Ambitions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ───────────────────────────────
+       THEME TOKENS
+    ─────────────────────────────── */
+    :root {
+      --bg:         #0b1623;
+      --bg2:        #111f30;
+      --bg3:        #162840;
+      --accent:     #00c88a;
+      --accent2:    #38b2f5;
+      --accent3:    #f5a623;
+      --text:       #e8f0f8;
+      --text-muted: #7a9bbb;
+      --border:     rgba(255,255,255,0.07);
+      --card:       rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.07);
+      --font-head:  'Space Grotesk', sans-serif;
+      --font-body:  'Inter', sans-serif;
+      --ease:       cubic-bezier(.23,1,.32,1);
+    }
+
+    /* ───────────────────────────────
+       RESET & BASE
+    ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* ───────────────────────────────
+       PROGRESS BAR
+    ─────────────────────────────── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.4s var(--ease);
+      z-index: 999;
+    }
+
+    /* ───────────────────────────────
+       NAV DOTS
+    ─────────────────────────────── */
+    #nav-dots {
+      position: fixed;
+      right: clamp(12px, 2vw, 24px);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 900;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.4);
+    }
+
+    /* ───────────────────────────────
+       SLIDE CONTAINER
+    ─────────────────────────────── */
+    #slides-wrapper {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(24px, 4vw, 64px);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .slide.exit-up {
+      opacity: 0;
+      transform: translateY(-40px);
+      pointer-events: none;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2vh, 24px);
+    }
+
+    /* ───────────────────────────────
+       REVEAL ANIMATIONS
+    ─────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+    .reveal-d5 { transition-delay: 0.5s; }
+    .reveal-d6 { transition-delay: 0.6s; }
+    .reveal-d7 { transition-delay: 0.7s; }
+
+    /* ───────────────────────────────
+       COMMON ELEMENTS
+    ─────────────────────────────── */
+    .slide-tag {
+      font-family: var(--font-head);
+      font-size: clamp(10px, 1vw, 12px);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .slide-number {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-head);
+      letter-spacing: 0.1em;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 800;
+    }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 6vw, 70px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(24px, 3.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    h3 {
+      font-family: var(--font-head);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 600;
+    }
+    p, li {
+      font-size: clamp(13px, 1.4vw, 16px);
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .accent { color: var(--accent); }
+    .accent2 { color: var(--accent2); }
+    .accent3 { color: var(--accent3); }
+
+    /* ───────────────────────────────
+       DECORATIVE GRID BG
+    ─────────────────────────────── */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,138,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,138,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ────────────────────────────────────
+       SLIDE 1: TITLE
+    ──────────────────────────────────── */
+    #s1 { background: var(--bg); }
+    #s1 .grid-bg { opacity: 1; }
+    #s1 .accent-line {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+    #s1 h1 .line2 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #s1 .subtitle {
+      font-size: clamp(14px, 1.6vw, 18px);
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    #s1 .meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #s1 .meta-pill {
+      font-size: 12px;
+      font-family: var(--font-head);
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--card);
+      letter-spacing: 0.05em;
+    }
+    #s1 .meta-pill.green { border-color: rgba(0,200,138,0.3); color: var(--accent); background: rgba(0,200,138,0.06); }
+
+    /* ────────────────────────────────────
+       SLIDE 2: SCOPE OVERVIEW
+    ──────────────────────────────────── */
+    #s2 { background: var(--bg); }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(12px, 2vw, 20px);
+      width: 100%;
+    }
+    .scope-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(16px, 2vw, 28px);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .scope-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .scope-card.green::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .scope-card.blue::before  { background: linear-gradient(90deg, var(--accent2), #6b6ef5); }
+    .scope-card.orange::before{ background: linear-gradient(90deg, var(--accent3), #e55b47); }
+    .scope-card.purple::before{ background: linear-gradient(90deg, #b06ef5, var(--accent2)); }
+    .scope-card .sc-icon {
+      font-size: clamp(22px, 3vw, 32px);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .scope-card h3 {
+      font-size: clamp(13px, 1.5vw, 17px);
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .scope-card p {
+      font-size: clamp(11px, 1.1vw, 13px);
+      line-height: 1.55;
+    }
+    .scope-card .tenure {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      font-family: var(--font-head);
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+    }
+    .scope-card.green .tenure { color: var(--accent); background: rgba(0,200,138,0.08); }
+    .scope-card.blue .tenure  { color: var(--accent2); background: rgba(56,178,245,0.08); }
+    .scope-card.orange .tenure{ color: var(--accent3); background: rgba(245,166,35,0.08); }
+    .scope-card.purple .tenure{ color: #b06ef5; background: rgba(176,110,245,0.08); }
+
+    /* ────────────────────────────────────
+       SLIDE 3 & 4: RESPONSIBILITY SLIDES
+    ──────────────────────────────────── */
+    .resp-slide { background: var(--bg); }
+    .resp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      width: 100%;
+    }
+    .resp-left h2 { margin-bottom: 12px; }
+    .resp-left .org-tag {
+      font-size: 12px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .resp-left .desc {
+      font-size: clamp(12px, 1.2vw, 14px);
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .resp-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .resp-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .resp-item:hover { background: var(--card-hover); border-color: rgba(255,255,255,0.12); }
+    .resp-item .r-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .resp-item .r-text {
+      font-size: clamp(12px, 1.2vw, 14px);
+      color: var(--text);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+    .resp-item .r-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ────────────────────────────────────
+       SLIDE 5: AGILE FACILITATOR
+    ──────────────────────────────────── */
+    #s5 { background: var(--bg); }
+    .agile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 1.5vw, 16px);
+      width: 100%;
+    }
+    .agile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(14px, 2vw, 22px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .agile-card .a-icon { font-size: clamp(22px, 2.5vw, 30px); }
+    .agile-card h3 {
+      font-size: clamp(12px, 1.3vw, 15px);
+      color: var(--text);
+      text-align: center;
+    }
+    .agile-card p { font-size: clamp(11px, 1vw, 12px); text-align: center; }
+
+    /* ────────────────────────────────────
+       SLIDE 6: PO SUPPORT
+    ──────────────────────────────────── */
+    #s6 { background: var(--bg); }
+    .po-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      width: 100%;
+    }
+    .po-highlight {
+      background: linear-gradient(135deg, rgba(0,200,138,0.08), rgba(56,178,245,0.06));
+      border: 1px solid rgba(0,200,138,0.2);
+      border-radius: 20px;
+      padding: clamp(20px, 2.5vw, 36px);
+      text-align: center;
+    }
+    .po-highlight .big-num {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 7vw, 80px);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .po-highlight .big-label {
+      font-size: clamp(12px, 1.2vw, 15px);
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .po-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ────────────────────────────────────
+       SLIDE 7: KEY ACHIEVEMENTS
+    ──────────────────────────────────── */
+    #s7 { background: var(--bg); }
+    .achievement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .ach-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .ach-num {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(0,200,138,0.12);
+      color: var(--accent);
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .ach-content { flex: 1; }
+    .ach-content .ach-title {
+      font-size: clamp(13px, 1.3vw, 15px);
+      color: var(--text);
+      font-weight: 600;
+      font-family: var(--font-head);
+      margin-bottom: 3px;
+    }
+    .ach-content .ach-desc {
+      font-size: clamp(11px, 1.1vw, 13px);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ────────────────────────────────────
+       SLIDE 8: AMBITIONS
+    ──────────────────────────────────── */
+    #s8 { background: var(--bg); }
+    .ambition-path {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      position: relative;
+    }
+    .path-step {
+      flex: 1;
+      padding: clamp(18px, 2vw, 28px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      position: relative;
+      text-align: center;
+    }
+    .path-step.current {
+      background: rgba(0,200,138,0.07);
+      border-color: rgba(0,200,138,0.25);
+    }
+    .path-step.target {
+      background: rgba(56,178,245,0.06);
+      border-color: rgba(56,178,245,0.2);
+    }
+    .path-step .step-label {
+      font-size: 10px;
+      font-family: var(--font-head);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .path-step.current .step-label { color: var(--accent); }
+    .path-step.target .step-label  { color: var(--accent2); }
+    .path-step h3 {
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .path-step p { font-size: clamp(11px, 1.1vw, 13px); }
+    .path-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(8px, 1vw, 14px);
+      color: var(--text-muted);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ambition-bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    .amb-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .amb-item .a-icon2 { flex-shrink: 0; font-size: 16px; }
+    .amb-item .a-text { font-size: clamp(11px, 1.1vw, 13px); color: var(--text); line-height: 1.55; }
+
+    /* ────────────────────────────────────
+       SLIDE 9: CREDENTIALS
+    ──────────────────────────────────── */
+    #s9 { background: var(--bg); }
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(10px, 1.5vw, 16px);
+      width: 100%;
+    }
+    .cred-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(14px, 1.8vw, 22px);
+    }
+    .cred-block .cb-title {
+      font-size: 11px;
+      font-family: var(--font-head);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .cred-block ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .cred-block ul li {
+      font-size: clamp(11px, 1.1vw, 13px);
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+    .cred-block ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .exp-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: clamp(14px, 1.8vw, 22px);
+      background: linear-gradient(135deg, rgba(0,200,138,0.07), rgba(56,178,245,0.05));
+      border: 1px solid rgba(0,200,138,0.15);
+      border-radius: 14px;
+    }
+    .exp-big {
+      font-family: var(--font-head);
+      font-size: clamp(42px, 5vw, 60px);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .exp-detail { flex: 1; }
+    .exp-detail .ed-label {
+      font-size: clamp(14px, 1.5vw, 18px);
+      font-family: var(--font-head);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .exp-detail p { font-size: clamp(11px, 1.1vw, 13px); }
+
+    /* ────────────────────────────────────
+       SLIDE 10: CLOSING
+    ──────────────────────────────────── */
+    #s10 { background: var(--bg); }
+    #s10 .closing-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(14px, 2vh, 24px);
+    }
+    #s10 h2 { font-size: clamp(28px, 4.5vw, 54px); }
+    #s10 .big-line {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+    #s10 .key-ask {
+      font-size: clamp(14px, 1.8vw, 20px);
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.65;
+      text-align: center;
+    }
+    #s10 .key-ask strong { color: var(--text); }
+    .closing-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cpill {
+      padding: 8px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(0,200,138,0.25);
+      background: rgba(0,200,138,0.07);
+      font-family: var(--font-head);
+      font-size: clamp(12px, 1.2vw, 14px);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .cpill.blue {
+      border-color: rgba(56,178,245,0.25);
+      background: rgba(56,178,245,0.07);
+      color: var(--accent2);
+    }
+
+    /* ───────────────────────────────
+       NAV ARROWS
+    ─────────────────────────────── */
+    .nav-arrow {
+      position: fixed;
+      bottom: clamp(16px, 3vh, 32px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 18px;
+      z-index: 800;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .nav-arrow:hover { background: var(--card-hover); color: var(--text); }
+    #nav-prev { left: calc(50% - 52px); }
+    #nav-next { left: calc(50% + 12px); }
+
+    /* ───────────────────────────────
+       REDUCED MOTION
+    ─────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .reveal { transition: none !important; }
+    }
+
+    /* ───────────────────────────────
+       HEIGHT BREAKPOINTS
+    ─────────────────────────────── */
+    @media (max-height: 700px) {
+      .resp-layout { grid-template-columns: 1fr 1.8fr; gap: 20px; }
+      .scope-grid { gap: 10px; }
+      .agile-grid { gap: 8px; }
+    }
+    @media (max-height: 600px) {
+      h1 { font-size: clamp(28px, 5vw, 48px); }
+      h2 { font-size: clamp(20px, 3vw, 32px); }
+    }
+    @media (max-width: 640px) {
+      .resp-layout { grid-template-columns: 1fr; }
+      .scope-grid  { grid-template-columns: 1fr; }
+      .cred-grid   { grid-template-columns: 1fr; }
+      .ambition-bullets { grid-template-columns: 1fr; }
+      .agile-grid  { grid-template-columns: 1fr 1fr; }
+      .po-layout   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress"></div>
+  <div id="nav-dots"></div>
+  <div class="slide-number" id="slide-num">1 / 10</div>
+
+  <div id="slides-wrapper">
+
+    <!-- ══════════════════════════════════
+         SLIDE 1: TITLE
+    ══════════════════════════════════ -->
+    <section class="slide" id="s1">
+      <div class="grid-bg"></div>
+      <div class="slide-inner" style="max-width:800px;">
+        <div class="reveal">
+          <span class="slide-tag">Woolworths Group · Cyber Security</span>
+        </div>
+        <div class="accent-line reveal reveal-d1"></div>
+        <h1 class="reveal reveal-d2">
+          Venkatesh<br>
+          <span class="line2">Agarwal</span>
+        </h1>
+        <p class="subtitle reveal reveal-d3">
+          Service Delivery Manager &nbsp;·&nbsp; Agile Facilitator &nbsp;·&nbsp; Product Owner Advocate
+        </p>
+        <div class="meta-row reveal reveal-d4">
+          <span class="meta-pill green">Secured Infrastructure Services</span>
+          <span class="meta-pill green">Cyber SIEM Team</span>
+          <span class="meta-pill">16 Years Experience</span>
+          <span class="meta-pill">Sydney, AU</span>
+        </div>
+        <p class="reveal reveal-d5" style="font-size:clamp(12px,1.2vw,14px);color:var(--text-muted);margin-top:6px;">
+          A showcase of current responsibilities, key achievements, and career direction — Woolworths Group, Cyber Security.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 2: SCOPE OVERVIEW
+    ══════════════════════════════════ -->
+    <section class="slide" id="s2">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">My current scope</span>
+          <h2 class="reveal reveal-d1">Four hats, <span class="accent">one team.</span></h2>
+          <p class="reveal reveal-d2" style="max-width:560px;margin-top:6px;">
+            Beyond my formal SDM title, I operate across four distinct capacities — managing delivery, ops, agile rhythm, and strategic planning.
+          </p>
+        </div>
+        <div class="scope-grid reveal reveal-d3">
+          <div class="scope-card green">
+            <span class="sc-icon">🛡️</span>
+            <h3>SDM — Secured Infrastructure Services</h3>
+            <p>Service delivery, operational governance, vendor management, and platform health for threat detection, endpoint, and cloud security tools.</p>
+            <span class="tenure">Primary Role · Aug 2021 – Present</span>
+          </div>
+          <div class="scope-card blue">
+            <span class="sc-icon">📡</span>
+            <h3>SDM — Cyber SIEM Team</h3>
+            <p>Extended SDM coverage for the SIEM function, supporting operations for Google SecOps and Splunk-based security monitoring and detection pipelines.</p>
+            <span class="tenure">Additional Scope · Extended Role</span>
+          </div>
+          <div class="scope-card orange">
+            <span class="sc-icon">🔄</span>
+            <h3>Squad Agile Facilitator</h3>
+            <p>Running sprint ceremonies, managing team cadence, facilitating retrospectives, and maintaining Agile hygiene across the squad.</p>
+            <span class="tenure">Ongoing · Across Both Teams</span>
+          </div>
+          <div class="scope-card purple">
+            <span class="sc-icon">🎯</span>
+            <h3>Product Owner Backup & Support</h3>
+            <p>Actively backing up the Product Owner on planning, roadmap strategy, backlog grooming, and work prioritisation over the past 1–2 years.</p>
+            <span class="tenure">~1–2 Years · Strategic Partnership</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 3: SECURED INFRA SDM ROLE
+    ══════════════════════════════════ -->
+    <section class="slide resp-slide" id="s3">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <span class="slide-tag reveal">Role 1 of 2</span>
+        <div class="resp-layout">
+          <div class="resp-left reveal reveal-d1">
+            <div class="org-tag">Secured Infrastructure Services</div>
+            <h2>Platform & <span class="accent">Ops SDM</span></h2>
+            <p class="desc" style="margin-top:10px;">
+              Owning the full service delivery lifecycle for Woolworths' critical cybersecurity tooling — from day-to-day ops to strategic vendor engagement and major platform transitions.
+            </p>
+          </div>
+          <div class="resp-right">
+            <div class="resp-item reveal reveal-d2">
+              <span class="r-icon">🔒</span>
+              <span class="r-text"><strong>Platform ownership</strong> for threat detection, endpoint security (CrowdStrike), cloud security posture (ORCA), and vulnerability monitoring tools.</span>
+            </div>
+            <div class="resp-item reveal reveal-d3">
+              <span class="r-icon">📋</span>
+              <span class="r-text"><strong>ITIL-aligned service management</strong> — incident, change, problem, and request management; SLA and KPI governance.</span>
+            </div>
+            <div class="resp-item reveal reveal-d4">
+              <span class="r-icon">🤝</span>
+              <span class="r-text"><strong>Vendor & partner management</strong> — tracking contractual performance, coordinating technical escalations, and driving platform improvements.</span>
+            </div>
+            <div class="resp-item reveal reveal-d5">
+              <span class="r-icon">🔁</span>
+              <span class="r-text"><strong>Platform transitions</strong> — led operational readiness and service handover for new capability deployments, including the SIEM migration from Splunk to Google SecOps.</span>
+            </div>
+            <div class="resp-item reveal reveal-d6">
+              <span class="r-icon">📊</span>
+              <span class="r-text"><strong>Reporting & stakeholder comms</strong> — regular updates to leadership on service health, coverage metrics, platform adoption, and risk posture.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 4: CYBER SIEM SDM ROLE
+    ══════════════════════════════════ -->
+    <section class="slide resp-slide" id="s4">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <span class="slide-tag reveal">Role 2 of 2</span>
+        <div class="resp-layout">
+          <div class="resp-left reveal reveal-d1">
+            <div class="org-tag" style="color:var(--accent2);">Cyber SIEM Team</div>
+            <h2>SIEM &amp; SecOps <span class="accent2">SDM</span></h2>
+            <p class="desc" style="margin-top:10px;">
+              Two distinct but related areas: managing day-to-day Splunk SIEM L2 operations through TCS, and actively shaping the process framework for the incoming Google SecOps platform being built by vendor Thales.
+            </p>
+          </div>
+          <div class="resp-right">
+            <div class="resp-item reveal reveal-d2">
+              <span class="r-icon">🖥️</span>
+              <span class="r-text"><strong>Splunk SIEM L2 — TCS vendor delivery</strong> — managing service delivery through TCS for Splunk L2 platform operations: log collection KPIs, coverage metrics, platform health, and availability.</span>
+            </div>
+            <div class="resp-item reveal reveal-d3">
+              <span class="r-icon">📋</span>
+              <span class="r-text"><strong>Change &amp; request management</strong> — governing change processes, platform upgrades, and service requests for the SIEM environment in alignment with ITIL practices.</span>
+            </div>
+            <div class="resp-item reveal reveal-d4">
+              <span class="r-icon">🏗️</span>
+              <span class="r-text"><strong>Google SecOps process framework design</strong> — designing the end-to-end operational framework for incident handling from alerts, change management, and request management for the incoming platform.</span>
+            </div>
+            <div class="resp-item reveal reveal-d5">
+              <span class="r-icon">🔧</span>
+              <span class="r-text"><strong>ServiceWOW &amp; JIRA implementation</strong> — driving execution of the framework in tooling: building standard change templates, developing request forms in ServiceWOW, and configuring JIRA workflows.</span>
+            </div>
+            <div class="resp-item reveal reveal-d6">
+              <span class="r-icon">📑</span>
+              <span class="r-text"><strong>Thales transition review</strong> — active member of the Transition group reviewing documentation from Thales (the vendor building Google SecOps for Woolworths), including transition plans and service management plans.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 5: AGILE FACILITATOR
+    ══════════════════════════════════ -->
+    <section class="slide" id="s5">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">Squad Agile Facilitator</span>
+          <h2 class="reveal reveal-d1">Keeping the squad <span class="accent">in rhythm.</span></h2>
+          <p class="reveal reveal-d2" style="max-width:580px;margin-top:6px;">
+            Beyond delivery management, I serve as the Agile facilitator for the squad — owning the team's agile cadence alongside my SDM responsibilities.
+          </p>
+        </div>
+        <div class="agile-grid reveal reveal-d3">
+          <div class="agile-card">
+            <span class="a-icon">🗓️</span>
+            <h3>Sprint Ceremonies</h3>
+            <p>Facilitating sprint planning, daily stand-ups, reviews, and retrospectives with structure and consistency.</p>
+          </div>
+          <div class="agile-card">
+            <span class="a-icon">📌</span>
+            <h3>Backlog Health</h3>
+            <p>Working with the team to maintain a healthy, prioritised backlog aligned with delivery goals.</p>
+          </div>
+          <div class="agile-card">
+            <span class="a-icon">🔍</span>
+            <h3>Impediment Removal</h3>
+            <p>Identifying blockers and dependencies early, escalating or resolving them to keep the squad moving.</p>
+          </div>
+          <div class="agile-card">
+            <span class="a-icon">🌀</span>
+            <h3>Continuous Improvement</h3>
+            <p>Running retros that yield actionable improvements, tracking team health and velocity over time.</p>
+          </div>
+          <div class="agile-card">
+            <span class="a-icon">🤲</span>
+            <h3>Cross-Team Coordination</h3>
+            <p>Aligning delivery priorities across TCS L1/L2, engineering, and internal Woolworths teams.</p>
+          </div>
+          <div class="agile-card">
+            <span class="a-icon">📜</span>
+            <h3>Certified Foundation</h3>
+            <p>Agile Scrum Master certified, backed by PRINCE2 Practitioner and 16 years of delivery experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 6: PO BACKUP ROLE
+    ══════════════════════════════════ -->
+    <section class="slide" id="s6">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <span class="slide-tag reveal">Product Ownership Support</span>
+        <div class="po-layout reveal reveal-d1">
+          <div class="po-highlight">
+            <div class="big-num">1–2</div>
+            <div class="big-label">years actively supporting &amp; backing up the Product Owner</div>
+          </div>
+          <div class="po-right">
+            <h2 style="margin-bottom:8px;">More than delivery —<br><span class="accent2">strategic partnership.</span></h2>
+            <p style="margin-bottom:14px;font-size:clamp(12px,1.2vw,14px);">
+              I've been deeply involved in the product management side — stepping up wherever the PO needs support across planning, prioritisation, and strategy.
+            </p>
+            <div class="resp-item">
+              <span class="r-icon">🗺️</span>
+              <span class="r-text"><strong>Roadmap planning</strong> — contributing to quarterly planning cycles, aligning work with team capacity and business priorities.</span>
+            </div>
+            <div class="resp-item" style="margin-top:8px;">
+              <span class="r-icon">⚖️</span>
+              <span class="r-text"><strong>Backlog grooming & prioritisation</strong> — ensuring epics, stories, and tasks are well-defined, estimated, and sequenced.</span>
+            </div>
+            <div class="resp-item" style="margin-top:8px;">
+              <span class="r-icon">📣</span>
+              <span class="r-text"><strong>Stakeholder representation</strong> — representing product perspective in governance forums and leadership discussions when needed.</span>
+            </div>
+            <div class="resp-item" style="margin-top:8px;">
+              <span class="r-icon">📈</span>
+              <span class="r-text"><strong>Work management strategy</strong> — shaping how the team tracks and manages operational work, improvements, and delivery commitments in JIRA.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 7: ACHIEVEMENTS 2021–2023
+    ══════════════════════════════════ -->
+    <section class="slide" id="s7">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">Woolworths Group · 2021 – 2023</span>
+          <h2 class="reveal reveal-d1">What I've delivered — <span class="accent">early years.</span></h2>
+        </div>
+        <div class="achievement-list">
+          <div class="ach-item reveal reveal-d2">
+            <div class="ach-num">01</div>
+            <div class="ach-content">
+              <div class="ach-title">Built delivery governance from scratch (2021)</div>
+              <div class="ach-desc">Joined to find one engineer and zero processes, procedures, reporting, or TCS governance. Built the full delivery framework from the ground up — ceremonies, reporting, SLA governance, and vendor engagement structures.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d3">
+            <div class="ach-num">02</div>
+            <div class="ach-content">
+              <div class="ach-title">CrowdStrike coverage: 40% → 95%+ by 2023</div>
+              <div class="ach-desc">Drove endpoint coverage from 40% at arrival to 68% by Feb 2022, and to 95%+ by early 2023. Concurrently oversaw decommissioning of McAfee enterprise endpoint security as CrowdStrike replaced it.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d4">
+            <div class="ach-num">03</div>
+            <div class="ach-content">
+              <div class="ach-title">Deception: 100 honeypots across 29 DCs (2023)</div>
+              <div class="ach-desc">Helped plan and deliver deployment of 100 physical Thinkst Canary devices across 29 distribution centres, establishing deception-layer coverage for Woolworths' logistics estate.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d5">
+            <div class="ach-num">04</div>
+            <div class="ach-content">
+              <div class="ach-title">Took on Agile Facilitator role (2023)</div>
+              <div class="ach-desc">When the squad's dedicated Agile Facilitator departed, I absorbed the responsibilities — defining ways of working, JIRA health checks, and all ceremonies. This directly saves the cost of one squad resource.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 7B: ACHIEVEMENTS 2023–2025
+    ══════════════════════════════════ -->
+    <section class="slide" id="s7b">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">Woolworths Group · 2023 – Present</span>
+          <h2 class="reveal reveal-d1">What I've delivered — <span class="accent">continued.</span></h2>
+        </div>
+        <div class="achievement-list">
+          <div class="ach-item reveal reveal-d2">
+            <div class="ach-num">05</div>
+            <div class="ach-content">
+              <div class="ach-title">ORCA CSPM BAU — 90%+ coverage across 3 divisions (end 2023)</div>
+              <div class="ach-desc">When Woolworths cyber engineers handed ORCA to BAU, I closed key coverage gaps including K8 cluster connectivity and DSPM enablement. Achieved 90%+ average coverage across CORE, Digital, and Ecosystems divisions.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d3">
+            <div class="ach-num">06</div>
+            <div class="ach-content">
+              <div class="ach-title">IAM vendor rescue — engaged by Cyber GM Ingrid (2024)</div>
+              <div class="ach-desc">Brought in by the Cyber GM to stabilise IAM team operations after TCS performance deteriorated severely. Worked with TCS management on an action plan targeting people, process, and procedure gaps across SLA governance, user satisfaction, and escalations.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d4">
+            <div class="ach-num">07</div>
+            <div class="ach-content">
+              <div class="ach-title">Ecosystems onboarding — Milkrun, Healthylife, MyDeal, WIQ (end 2024)</div>
+              <div class="ach-desc">Led the project to onboard Woolworths' business subsidiaries to CrowdStrike and ORCA, successfully bringing four ecosystem brands under the Woolworths cyber tooling umbrella.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d5">
+            <div class="ach-num">08</div>
+            <div class="ach-content">
+              <div class="ach-title">Vanguard PII support &amp; SIEM L2 governance uplift (2025)</div>
+              <div class="ach-desc">Supported the Vanguard project by surfacing ORCA detection results to drive PII remediation from public-facing storage buckets. Separately, at the request of my Head of IT Jorge Rojas, took on delivery accountability for Splunk SIEM L2 operations — replicating the 2021 governance build-out to tighten coverage, close open issues, and raise operational health.</div>
+            </div>
+          </div>
+          <div class="ach-item reveal reveal-d6">
+            <div class="ach-num">09</div>
+            <div class="ach-content">
+              <div class="ach-title">CrowdStrike VM remediation drive — ~100 public VMs to zero (Aug 2025)</div>
+              <div class="ach-desc">Launched a targeted drive to eliminate CrowdStrike gaps on internet-facing VMs across Azure, AWS, and GCP — reducing the count from ~100 to zero. For non-internet-facing VMs (~450 without CS), reduced overall count by 40% and counting. Now working with the SOI team to embed guardrails and automated force-install of CrowdStrike to prevent the problem from recurring.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 8: AMBITIONS
+    ══════════════════════════════════ -->
+    <section class="slide" id="s8">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">Career Ambition</span>
+          <h2 class="reveal reveal-d1">Where I'm <span class="accent2">headed.</span></h2>
+          <p class="reveal reveal-d2" style="max-width:620px;margin-top:6px;">
+            I've spoken with Ingrid about this — her encouragement is to put myself forward. I'm keen to apply for a Product Owner role if one becomes available, and I believe I've built a genuine foundation to be a strong internal candidate.
+          </p>
+        </div>
+        <div class="ambition-path reveal reveal-d3">
+          <div class="path-step current">
+            <div class="step-label">Today</div>
+            <h3>SDM + Agile Facilitator + PO Support</h3>
+            <p>Dual SDM scope, running agile ceremonies, and actively supporting PO planning and strategy — organically growing into the role.</p>
+          </div>
+          <div class="path-arrow">→</div>
+          <div class="path-step target">
+            <div class="step-label">Aspiration</div>
+            <h3>Product Owner</h3>
+            <p>I'd love the opportunity to apply — and believe my breadth of delivery, domain knowledge, and existing PO collaboration make me a genuinely competitive internal candidate.</p>
+          </div>
+          <div class="path-arrow">→</div>
+          <div class="path-step" style="background:rgba(176,110,245,0.05);border-color:rgba(176,110,245,0.18);">
+            <div class="step-label" style="color:#b06ef5;">Long-term</div>
+            <h3>Product Leadership</h3>
+            <p>Ultimately, I want to grow into product leadership — aligning engineering, operations, and business priorities at scale across the security domain.</p>
+          </div>
+        </div>
+        <div class="ambition-bullets reveal reveal-d4">
+          <div class="amb-item">
+            <span class="a-icon2">🌱</span>
+            <span class="a-text"><strong>Organic readiness</strong> — 1–2 years of PO support means I'm not starting from zero; I already understand the workflows, stakeholders, and priorities.</span>
+          </div>
+          <div class="amb-item">
+            <span class="a-icon2">🎓</span>
+            <span class="a-text"><strong>Certified Agile Scrum Master</strong> — with hands-on facilitation experience running two squads through planning, delivery, and retrospectives.</span>
+          </div>
+          <div class="amb-item">
+            <span class="a-icon2">🌐</span>
+            <span class="a-text"><strong>Deep domain expertise</strong> — four years inside Woolworths' SecOps ecosystem, across tools, vendors, ITSM, and delivery governance.</span>
+          </div>
+          <div class="amb-item">
+            <span class="a-icon2">🤝</span>
+            <span class="a-text"><strong>Established trust</strong> — respected across engineering, security, and leadership; already relied upon beyond my formal SDM title.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         SLIDE 9: CREDENTIALS
+    ══════════════════════════════════ -->
+    <section class="slide" id="s9">
+      <div class="grid-bg"></div>
+      <div class="slide-inner">
+        <div>
+          <span class="slide-tag reveal">Professional Foundation</span>
+          <h2 class="reveal reveal-d1">Credentials that <span class="accent">back it up.</span></h2>
+        </div>
+        <div class="exp-bar-row reveal reveal-d2">
+          <div class="exp-big">16</div>
+          <div class="exp-detail">
+            <div class="ed-label">Years of Professional Experience</div>
+            <p>IBM → Capgemini → Accenture (France) → Enable PS → Woolworths Group. Across India, France, and Australia.</p>
+          </div>
+        </div>
+        <div class="cred-grid reveal reveal-d3">
+          <div class="cred-block">
+            <div class="cb-title">Certifications</div>
+            <ul>
+              <li>PRINCE2 Foundation & Practitioner</li>
+              <li>Agile Scrum Master</li>
+              <li>ITIL v2011 Foundation</li>
+              <li>ITIL v2011 Intermediate — Service Operations</li>
+              <li>MCITP Server Administrator 2012</li>
+              <li>Azure Fundamentals (AZ-900)</li>
+            </ul>
+          </div>
+          <div class="cred-block">
+            <div class="cb-title">Platform & Tool Expertise</div>
+            <ul>
+              <li>ServiceNow (ITSM, ITOM, SecOps exposure)</li>
+              <li>JIRA &amp; Confluence — backlog &amp; squad management</li>
+              <li>Google SecOps &amp; Splunk (SIEM platforms)</li>
+              <li>CrowdStrike (Endpoint) · ORCA (CSPM)</li>
+              <li>Google Cloud Monitoring · BigQuery</li>
+              <li>OneTrust · RSA Archer (GRC platforms)</li>
+            </ul>
+          </div>
+          <div class="cred-block">
+            <div class="cb-title">Delivery Experience</div>
+            <ul>
+              <li>€12M Accenture infrastructure program (France)</li>
+              <li>ServiceNow REMEDY → SNOW migration at Westpac</li>
+              <li>Managed teams of 125+ across 3 countries</li>
+              <li>Led 15 operational towers (Wintel, DB, Security…)</li>
+            </ul>
+          </div>
+          <div class="cred-block">
+            <div class="cb-title">Education</div>
+            <ul>
+              <li>Bachelor of Business Management — Bengaluru University</li>
+              <li>Majored in IT Business Management &amp; International Business</li>
+              <li>President of the Students Association</li>
+              <li>Published poet on Amazon, Kindle &amp; Google Play</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /slides-wrapper -->
+
+  <!-- Navigation Arrows -->
+  <div class="nav-arrow" id="nav-prev">‹</div>
+  <div class="nav-arrow" id="nav-next">›</div>
+
+  <script>
+    /* ───────────────────────────────────────────
+       SLIDE PRESENTATION ENGINE
+    ─────────────────────────────────────────── */
+    class Deck {
+      constructor() {
+        this.slides   = Array.from(document.querySelectorAll('.slide'));
+        this.total    = this.slides.length;
+        this.current  = 0;
+        this.locked   = false;
+
+        this.progress = document.getElementById('progress');
+        this.slideNum = document.getElementById('slide-num');
+        this.dotsEl   = document.getElementById('nav-dots');
+        this.prevBtn  = document.getElementById('nav-prev');
+        this.nextBtn  = document.getElementById('nav-next');
+
+        this.buildDots();
+        this.goTo(0, true);
+        this.bindEvents();
+      }
+
+      buildDots() {
+        this.slides.forEach((_, i) => {
+          const d = document.createElement('div');
+          d.className = 'dot';
+          d.addEventListener('click', () => this.goTo(i));
+          this.dotsEl.appendChild(d);
+        });
+      }
+
+      goTo(idx, instant = false) {
+        if (idx < 0 || idx >= this.total) return;
+        if (this.locked && !instant) return;
+        this.locked = true;
+
+        const prev = this.current;
+        this.current = idx;
+
+        // Remove active from previous
+        if (this.slides[prev] && prev !== idx) {
+          this.slides[prev].classList.remove('active');
+          if (idx > prev) this.slides[prev].classList.add('exit-up');
+        }
+
+        // Activate new slide
+        this.slides[idx].classList.remove('exit-up');
+        this.slides[idx].classList.add('active');
+
+        // Trigger reveals after a tiny delay
+        const reveals = this.slides[idx].querySelectorAll('.reveal');
+        reveals.forEach(el => el.classList.remove('visible'));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            reveals.forEach(el => el.classList.add('visible'));
+          });
+        });
+
+        // Update UI
+        const pct = this.total > 1 ? (idx / (this.total - 1)) * 100 : 100;
+        this.progress.style.width = pct + '%';
+        this.slideNum.textContent = (idx + 1) + ' / ' + this.total;
+
+        // Dots
+        document.querySelectorAll('.dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+
+        setTimeout(() => { this.locked = false; }, instant ? 0 : 600);
+      }
+
+      next() { this.goTo(this.current + 1); }
+      prev() { this.goTo(this.current - 1); }
+
+      bindEvents() {
+        // Keyboard
+        document.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+            e.preventDefault(); this.next();
+          }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault(); this.prev();
+          }
+        });
+
+        // Mouse wheel
+        let wheelTimer = null;
+        document.addEventListener('wheel', e => {
+          e.preventDefault();
+          clearTimeout(wheelTimer);
+          wheelTimer = setTimeout(() => {
+            if (e.deltaY > 0) this.next(); else this.prev();
+          }, 50);
+        }, { passive: false });
+
+        // Touch swipe
+        let startY = 0, startX = 0;
+        document.addEventListener('touchstart', e => {
+          startY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+          const dy = startY - e.changedTouches[0].clientY;
+          const dx = startX - e.changedTouches[0].clientX;
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 40) {
+            if (dy > 0) this.next(); else this.prev();
+          }
+        });
+
+        // Buttons
+        this.nextBtn.addEventListener('click', () => this.next());
+        this.prevBtn.addEventListener('click', () => this.prev());
+      }
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', () => new Deck());
+  </script>
+</body>
+</html>
